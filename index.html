@@ -34,25 +34,25 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            object-fit: cover; /* Заполняет весь экран без искажений пропорций */
-            z-index: -1; /* Отправляем на задний план */
-            /* Если переход заметен, можно добавить цикл через JS, но пока оставим стандартный */
+            object-fit: cover; 
+            z-index: -1; 
+            pointer-events: none; /* Отключаем клики по видео */
         }
 
-        /* Легкий затемняющий фильтр, чтобы текст читался (по желанию можно убрать) */
+        /* Легкий затемняющий фильтр для читаемости текста */
         .overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.4); /* 40% затемнения */
+            background-color: rgba(0, 0, 0, 0.5); /* 50% затемнения */
             z-index: 0;
         }
 
         .main-container {
             position: relative;
-            z-index: 1; /* Поверх видео и фильтра */
+            z-index: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -69,7 +69,7 @@
             border: 3px solid #FFF;
             padding: 15px;
             margin-bottom: 30px;
-            background: #000; /* Черный фон панели для читаемости */
+            background: #000; 
             font-family: 'Courier New', Courier, monospace;
             font-size: 16px;
             box-shadow: 6px 6px 0px #FFF;
@@ -150,18 +150,14 @@
 </head>
 <body>
 
-    <!-- Видео на заднем плане -->
-    <video autoplay loop muted playsinline class="bg-video">
-        <!-- Замени 'video.mp4' на точное имя твоего файла -->
+    <!-- Добавили id="bgVideo" для управления через JS -->
+    <video id="bgVideo" autoplay muted playsinline class="bg-video">
         <source src="video.mp4" type="video/mp4">
     </video>
 
-    <!-- Затемнение (опционально) -->
     <div class="overlay"></div>
 
-    <!-- Контент поверх видео -->
     <div class="main-container">
-
         <div class="info-panel">
             <div class="info-row">
                 <span>AUTHOR:</span>
@@ -185,13 +181,30 @@
             <a href="https://github.com/punchdrunkofc/Sample/releases/download/v1.0/PUNCHDRUNK_160BPM_DIGITAL_HARDCORE_SAMPLE_PACK.rar" class="btn" download>
                 [ DOWNLOAD ]
             </a>
-
             <a href="https://dalink.to/punchdrunk" target="_blank" rel="noopener noreferrer" class="btn donate-btn">
                 [ SUPPORT ]
             </a>
         </div>
-
     </div>
+
+    <!-- Скрипт для бесшовного зацикливания -->
+    <script>
+        const video = document.getElementById('bgVideo');
+        
+        // Функция для перезапуска
+        function restartVideo() {
+            video.currentTime = 0;
+            video.play();
+        }
+
+        // Слушаем событие окончания видео
+        video.addEventListener('ended', restartVideo);
+
+        // Принудительно запускаем видео при загрузке (на случай если браузер блокирует autoplay)
+        window.addEventListener('load', () => {
+            video.play().catch(e => console.log("Autoplay blocked", e));
+        });
+    </script>
 
 </body>
 </html>
