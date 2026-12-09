@@ -24,7 +24,6 @@
             text-transform: uppercase;
         }
 
-        /* Видео на весь экран */
         .bg-video {
             position: absolute;
             top: 0;
@@ -36,7 +35,6 @@
             pointer-events: none;
         }
 
-        /* Затемнение (сделал 60%, чтобы панель и кнопки читались на фоне видео) */
         .overlay {
             position: absolute;
             top: 0;
@@ -47,12 +45,12 @@
             z-index: 0;
         }
 
-        /* Контейнер по центру, но смещен вниз */
+        /* Контейнер сдвинут вниз на 75% */
         .main-container {
             position: absolute;
-            top: 55%; /* Смещаем вниз от центра */
+            top: 75%; 
             left: 50%;
-            transform: translate(-50%, -50%); /* Центрируем точно */
+            transform: translate(-50%, -50%); 
             z-index: 1;
             display: flex;
             flex-direction: column;
@@ -138,7 +136,7 @@
         }
 
         @media (max-width: 768px) {
-            .main-container { width: 90%; top: 60%; }
+            .main-container { width: 90%; top: 70%; }
             .button-group { flex-direction: column; align-items: center; }
             .btn { width: 100%; max-width: 100%; }
         }
@@ -152,7 +150,6 @@
 
     <div class="overlay"></div>
 
-    <!-- Контейнер теперь позиционируется абсолютно -->
     <div class="main-container">
         <div class="info-panel">
             <div class="info-row">
