@@ -19,16 +19,12 @@
             font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
             width: 100vw;
             height: 100vh;
-            display: flex;
-            /* Прижимаем контент к низу */
-            justify-content: flex-end; 
-            /* Центрируем по горизонтали */
-            align-items: center; 
             overflow: hidden;
             position: relative;
             text-transform: uppercase;
         }
 
+        /* Видео на весь экран */
         .bg-video {
             position: absolute;
             top: 0;
@@ -40,38 +36,37 @@
             pointer-events: none;
         }
 
+        /* Затемнение (сделал 60%, чтобы панель и кнопки читались на фоне видео) */
         .overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            /* Немного увеличил затемнение до 60%, чтобы текст в панели читался лучше */
             background-color: rgba(0, 0, 0, 0.6); 
             z-index: 0;
         }
 
+        /* Контейнер по центру, но смещен вниз */
         .main-container {
-            position: relative;
+            position: absolute;
+            top: 55%; /* Смещаем вниз от центра */
+            left: 50%;
+            transform: translate(-50%, -50%); /* Центрируем точно */
             z-index: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             width: 100%;
-            max-width: 1000px;
-            padding: 20px;
-            /* Добавляем отступ снизу, чтобы кнопки не прилипали к краю экрана */
-            padding-bottom: 80px; 
-            max-height: 100vh;
-            overflow-y: auto; 
+            max-width: 600px;
+            padding: 0 20px;
         }
 
         .info-panel {
             width: 100%;
-            max-width: 600px;
             border: 3px solid #FFF;
             padding: 15px;
-            margin-bottom: 20px; /* Чуть уменьшил отступ между панелью и кнопками */
+            margin-bottom: 20px;
             background: #000; 
             font-family: 'Courier New', Courier, monospace;
             font-size: 16px;
@@ -102,7 +97,6 @@
             display: flex;
             gap: 20px;
             width: 100%;
-            max-width: 600px;
             justify-content: center;
             flex-wrap: wrap;
         }
@@ -144,10 +138,9 @@
         }
 
         @media (max-width: 768px) {
+            .main-container { width: 90%; top: 60%; }
             .button-group { flex-direction: column; align-items: center; }
             .btn { width: 100%; max-width: 100%; }
-            .info-panel { width: 90%; }
-            .main-container { padding: 10px; padding-bottom: 40px; }
         }
     </style>
 </head>
@@ -159,6 +152,7 @@
 
     <div class="overlay"></div>
 
+    <!-- Контейнер теперь позиционируется абсолютно -->
     <div class="main-container">
         <div class="info-panel">
             <div class="info-row">
