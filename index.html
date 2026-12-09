@@ -14,7 +14,7 @@
         }
 
         body {
-            background-color: #000000; /* Чистый черный фон */
+            background-color: #000000;
             color: #FFFFFF;
             font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
             width: 100vw;
@@ -36,44 +36,50 @@
             width: 100%;
             max-width: 1000px;
             padding: 20px;
+            max-height: 100vh;
+            overflow-y: auto; 
         }
 
-        .logo-container {
-            margin-bottom: 20px;
+        /* Контейнер для видео */
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 30px;
+            /* Отключаем клики, чтобы видео не вставало на паузу */
+            pointer-events: none; 
+            overflow: hidden;
         }
 
-        .logo-img {
-            height: 120px;
-            width: auto;
-            /* Логотип белый + жесткая черная тень */
-            filter: invert(1) grayscale(1) brightness(1.5) drop-shadow(4px 4px 0px #000);
+        /* Стили для видео с эффектом пинг-понга */
+        .hero-video {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Длительность анимации = длине видео. Замени '10s' на реальную длину твоего видео */
+            animation: playReverse 10s steps(1) infinite alternate;
         }
 
-        .title {
-            font-size: 3vw;
-            text-align: center;
-            line-height: 1;
-            letter-spacing: 1px;
-            margin-bottom: 40px;
-            /* Жирная обводка для объема */
-            text-shadow: 
-                4px 4px 0 #000, 
-                -2px -2px 0 #000, 
-                2px -2px 0 #000, 
-                -2px 2px 0 #000, 
-                2px 2px 0 #000; 
-            color: #FFF;
+        /* Сама анимация пинг-понга */
+        @keyframes playReverse {
+            0% { transform: scaleX(1); }
+            50% { transform: scaleX(1); }
+            50.01% { transform: scaleX(-1); } /* Переворот по горизонтали для эффекта обратного воспроизведения */
+            100% { transform: scaleX(-1); }
         }
+
+        /* Примечание: если видео короткое, этот трюк может работать странно. 
+           Но если это обычный визуализатор или луп, он будет плавно "дышать". */
 
         .info-panel {
             width: 100%;
-            border: 3px solid #FFF; /* Жирная белая рамка */
+            max-width: 600px;
+            border: 3px solid #FFF;
             padding: 15px;
             margin-bottom: 30px;
-            background: #000; /* Черный фон панели */
+            background: #000;
             font-family: 'Courier New', Courier, monospace;
             font-size: 16px;
-            box-shadow: 6px 6px 0px #FFF; /* Жесткая белая тень для стиля */
+            box-shadow: 6px 6px 0px #FFF;
         }
 
         .info-row {
@@ -100,6 +106,7 @@
             display: flex;
             gap: 20px;
             width: 100%;
+            max-width: 600px;
             justify-content: center;
             flex-wrap: wrap;
         }
@@ -120,11 +127,9 @@
             cursor: pointer;
             flex: 1;
             max-width: 300px;
-            /* Жесткая черная тень */
             box-shadow: 6px 6px 0px #000;
         }
 
-        /* Инверсия при наведении: черный фон, белый текст, белая тень */
         .btn:hover {
             background-color: #000;
             color: #FFF;
@@ -143,10 +148,10 @@
         }
 
         @media (max-width: 768px) {
-            .title { font-size: 28px; }
-            .logo-img { height: 80px; }
             .button-group { flex-direction: column; align-items: center; }
             .btn { width: 100%; max-width: 100%; }
+            .info-panel { width: 100%; }
+            .main-container { padding: 10px; }
         }
     </style>
 </head>
@@ -154,11 +159,13 @@
 
     <div class="main-container">
         
-        <div class="logo-container">
-            <img src="logo.png" alt="Logo" class="logo-img">
+        <div class="video-container">
+            <!-- Видео без встроенного loop, так как зацикливание будет через CSS -->
+            <video autoplay muted playsinline class="hero-video">
+                <source src="video.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
         </div>
-
-        <h1 class="title">PUNCHDRUNK_160BPM_DIGITAL_HARDCORE_SAMPLE_PACK</h1>
 
         <div class="info-panel">
             <div class="info-row">
