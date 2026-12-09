@@ -35,16 +35,13 @@
             text-transform: uppercase;
             font-weight: bold;
             color: #FFFFFF;
-            align-items: center; /* Центрируем логотип и текст по вертикали */
+            align-items: center;
         }
 
-        /* Стили для картинки-логотипа */
         .logo-img {
-            height: 80px; /* Высота логотипа */
+            height: 80px; 
             width: auto;
-            /* Фильтр: инвертирует цвета (черный круг станет белым, белый кот - синим) */
             filter: invert(1); 
-            /* Небольшая резкость для олдскульного эффекта (опционально) */
             image-rendering: pixelated; 
         }
 
@@ -57,6 +54,8 @@
             width: 100%;
             max-width: 1200px;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
         }
 
         .section-title {
@@ -83,12 +82,13 @@
             font-weight: bold;
         }
 
-        .download-btn {
+        /* Общие стили для кнопок */
+        .btn {
             display: block;
             width: 100%;
             max-width: 600px;
-            margin: 40px auto;
-            padding: 20px;
+            margin: 0 auto;
+            padding: 15px;
             background-color: #0000AA;
             color: #FFFF55;
             border: 2px solid #AAAAAA;
@@ -102,10 +102,26 @@
             transition: none; 
         }
 
-        .download-btn:hover {
+        .btn:hover {
             background-color: #AAAAAA;
             color: #0000AA;
             border-color: #FFFFFF;
+        }
+
+        /* Отступы для кнопок */
+        .download-btn {
+            margin-top: 40px;
+            margin-bottom: 15px; /* Отступ между кнопками */
+        }
+
+        .donate-btn {
+            margin-bottom: 20px;
+            color: #FFFFFF; /* Белый цвет для доната */
+        }
+        
+        .donate-btn:hover {
+            background-color: #FFFFFF;
+            color: #0000AA;
         }
 
         .cursor {
@@ -137,15 +153,14 @@
             body { padding: 20px; font-size: 18px; }
             .header { flex-direction: column; align-items: flex-start; gap: 10px; }
             .info-line { flex-direction: column; }
-            .download-btn { font-size: 22px; padding: 15px; }
-            .logo-img { height: 60px; } /* Уменьшаем лого на мобильных */
+            .btn { font-size: 22px; padding: 12px; }
+            .logo-img { height: 60px; }
         }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <!-- Твой логотип -->
         <img src="logo.png" alt="PunchDrunk Logo" class="logo-img">
         <span class="right">DIGITAL HARDCORE</span>
     </div>
@@ -170,13 +185,18 @@
             <span class="value">160 BPM</span>
         </div>
 
-        <a href="https://github.com/punchdrunkofc/Sample/releases/download/v1.0/PUNCHDRUNK_160BPM_DIGITAL_HARDCORE_SAMPLE_PACK.rar" class="download-btn" download>
+        <!-- Блок с кнопками -->
+        <a href="https://github.com/punchdrunkofc/Sample/releases/download/v1.0/PUNCHDRUNK_160BPM_DIGITAL_HARDCORE_SAMPLE_PACK.rar" class="btn download-btn" download>
             [ DOWNLOAD SAMPLE PACK ]
+        </a>
+
+        <a href="https://dalink.to/punchdrunk" target="_blank" rel="noopener noreferrer" class="btn donate-btn">
+            [ SUPPORT PROJECT ]
         </a>
     </div>
 
     <div class="footer">
-        PRESS BUTTON TO INITIATE DOWNLOAD <span class="cursor"></span>
+        SELECT AN OPTION TO CONTINUE <span class="cursor"></span>
     </div>
 
 </body>
