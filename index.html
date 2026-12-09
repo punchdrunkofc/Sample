@@ -27,7 +27,7 @@
             text-transform: uppercase;
         }
 
-        /* Видео на весь экран на заднем плане */
+        /* Видео на весь экран */
         .bg-video {
             position: absolute;
             top: 0;
@@ -36,17 +36,17 @@
             height: 100vh;
             object-fit: cover; 
             z-index: -1; 
-            pointer-events: none; /* Отключаем клики по видео */
+            pointer-events: none;
         }
 
-        /* Легкий затемняющий фильтр для читаемости текста */
+        /* Затемняющий фильтр (50%) */
         .overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.5); /* 50% затемнения */
+            background-color: rgba(0, 0, 0, 0.5); 
             z-index: 0;
         }
 
@@ -150,8 +150,8 @@
 </head>
 <body>
 
-    <!-- Добавили id="bgVideo" для управления через JS -->
-    <video id="bgVideo" autoplay muted playsinline class="bg-video">
+    <!-- Видео (добавлены атрибуты preload и loop на всякий случай) -->
+    <video id="bgVideo" autoplay muted playsinline loop preload="auto" class="bg-video">
         <source src="video.mp4" type="video/mp4">
     </video>
 
@@ -187,23 +187,24 @@
         </div>
     </div>
 
-    <!-- Скрипт для бесшовного зацикливания -->
+    <!-- Агрессивный скрипт для зацикливания -->
     <script>
         const video = document.getElementById('bgVideo');
-        
-        // Функция для перезапуска
-        function restartVideo() {
-            video.currentTime = 0;
-            video.play();
-        }
 
-        // Слушаем событие окончания видео
-        video.addEventListener('ended', restartVideo);
-
-        // Принудительно запускаем видео при загрузке (на случай если браузер блокирует autoplay)
-        window.addEventListener('load', () => {
-            video.play().catch(e => console.log("Autoplay blocked", e));
+        // Принудительный запуск при загрузке страницы
+        video.play().catch(function(error) {
+            console.log("Autoplay prevented: ", error);
         });
+
+        // Проверяем каждые 100 миллисекунд (0.1 секунды)
+        setInterval(function() {
+            // Если видео остановилось (paused) или время подошло к концу
+            if (video.paused || video.ended || (video.duration - video.currentTime) < 0.1) {
+                // Если это не из-за того, что мы сами его остановили, перезапускаем
+                video.currentTime = 0;
+                video.play();
+            }
+        }, 100);
     </script>
 
 </body>
