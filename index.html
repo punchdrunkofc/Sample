@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PUNCHDRUNK // 160BPM</title>
     <style>
-        /* Базовый агрессивный шрифт */
         @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 
         * {
@@ -15,9 +14,9 @@
         }
 
         body {
-            background-color: #050505; /* Почти черный */
+            background-color: #000;
             color: #FFFFFF;
-            font-family: 'Anton', 'Impact', 'Arial Black', sans-serif; /* Агрессивный шрифт */
+            font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
             width: 100vw;
             height: 100vh;
             display: flex;
@@ -28,39 +27,32 @@
             text-transform: uppercase;
         }
 
-        /* Имитация ч/б волн на фоне (как на референсе) */
-        .bg-waves {
+        /* Слой с гифкой */
+        .bg-gif {
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: repeating-radial-gradient(
-                circle at 50% 50%,
-                #111 0%,
-                #111 2%,
-                #000 3%,
-                #000 6%
-            );
-            /* Сильное размытие для эффекта "жидких" волн */
-            filter: blur(25px) contrast(150%);
-            opacity: 0.6;
-            z-index: -1;
-            transform: rotate(15deg);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Замени 'bg.gif' на имя твоего файла */
+            background-image: url('bg.gif');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
         }
 
-        /* Затемняющий слой для контраста */
+        /* Затемняющий фильтр 50% */
         .overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
-            z-index: 0;
+            /* 50% прозрачности */
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: -1;
         }
 
-        /* Главный контейнер */
         .main-container {
             position: relative;
             z-index: 1;
@@ -72,39 +64,42 @@
             padding: 20px;
         }
 
-        /* Логотип по центру */
         .logo-container {
             margin-bottom: 20px;
         }
 
         .logo-img {
-            height: 120px; /* Крупный логотип */
+            height: 120px;
             width: auto;
-            /* Инверсия в белый, без искажений */
             filter: invert(1) grayscale(1) brightness(1.5); 
+            /* Добавим легкую тень логотипу, чтобы он не терялся на фоне */
+            filter: invert(1) grayscale(1) brightness(1.5) drop-shadow(0px 0px 10px rgba(0,0,0,0.8));
         }
 
-        /* Заголовок как на обложке */
         .title {
-            font-size: 3vw; /* Адаптивный размер */
+            font-size: 3vw;
             text-align: center;
             line-height: 1;
             letter-spacing: 1px;
             margin-bottom: 40px;
-            /* Небольшая тень для объема */
-            text-shadow: 3px 3px 0 #000, -1px -1px 0 #000; 
+            /* Усиленная черная тень, чтобы белый текст читался на любом фоне */
+            text-shadow: 
+                3px 3px 0 #000, 
+                -1px -1px 0 #000, 
+                1px -1px 0 #000, 
+                -1px 1px 0 #000, 
+                1px 1px 0 #000; 
         }
 
-        /* Блок с информацией в виде технической консоли */
         .info-panel {
             width: 100%;
             border: 2px solid #FFF;
             padding: 15px;
             margin-bottom: 30px;
-            background: rgba(0, 0, 0, 0.7);
-            font-family: 'Courier New', Courier, monospace; /* Моноширинный шрифт для инфы */
+            /* Увеличиваем плотность фона панели до 85%, чтобы текст внутри читался идеально */
+            background: rgba(0, 0, 0, 0.85);
+            font-family: 'Courier New', Courier, monospace;
             font-size: 16px;
-            text-transform: uppercase;
         }
 
         .info-row {
@@ -127,7 +122,6 @@
             font-weight: bold;
         }
 
-        /* Кнопки */
         .button-group {
             display: flex;
             gap: 20px;
@@ -152,17 +146,17 @@
             cursor: pointer;
             flex: 1;
             max-width: 300px;
+            /* Тень для кнопок */
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.8);
         }
 
-        /* Жесткая инверсия при наведении */
         .btn:hover {
             background-color: #000;
             color: #FFF;
         }
 
-        /* Кнопка доната чуть темнее */
         .donate-btn {
-            background-color: transparent;
+            background-color: rgba(0, 0, 0, 0.8);
             color: #FFF;
         }
         
@@ -171,7 +165,6 @@
             color: #000;
         }
 
-        /* Адаптив */
         @media (max-width: 768px) {
             .title { font-size: 24px; }
             .logo-img { height: 80px; }
@@ -182,21 +175,19 @@
 </head>
 <body>
 
-    <!-- Фоновые волны -->
-    <div class="bg-waves"></div>
+    <!-- Гифка на фоне -->
+    <div class="bg-gif"></div>
+    <!-- Темный фильтр 50% -->
     <div class="overlay"></div>
 
     <div class="main-container">
         
-        <!-- Логотип (твой файл logo.png) -->
         <div class="logo-container">
             <img src="logo.png" alt="Logo" class="logo-img">
         </div>
 
-        <!-- Заголовок как на референсе -->
         <h1 class="title">PUNCHDRUNK_160BPM_DIGITAL_HARDCORE_SAMPLE_PACK</h1>
 
-        <!-- Информация -->
         <div class="info-panel">
             <div class="info-row">
                 <span>AUTHOR:</span>
@@ -216,7 +207,6 @@
             </div>
         </div>
 
-        <!-- Кнопки -->
         <div class="button-group">
             <a href="https://github.com/punchdrunkofc/Sample/releases/download/v1.0/PUNCHDRUNK_160BPM_DIGITAL_HARDCORE_SAMPLE_PACK.rar" class="btn" download>
                 [ DOWNLOAD ]
